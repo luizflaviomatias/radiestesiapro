@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RadiestesiaPro · Gestão para terapeutas radiestesistas</title>
-  <meta name="description" content="App para terapeutas radiestesistas: consulentes, gráficos com prazo, avisos de término, prontuário e relatórios em PDF. Funciona sem internet. R$ 14,99 por mês.">
+  <meta name="description" content="App para terapeutas radiestesistas: consulentes, gráficos com prazo, avisos de término, prontuário, relatórios em PDF e controle de pagamento. Funciona sem internet. Conheça antes de assinar. R$ 14,99 por mês.">
   <link rel="canonical" href="https://luizflaviomatias.github.io/radiestesiapro/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="RadiestesiaPro · Gestão para terapeutas radiestesistas">
-  <meta property="og:description" content="Consulentes, gráficos com prazo, avisos de término, prontuário e relatórios em PDF. Funciona sem internet.">
+  <meta property="og:description" content="Consulentes, gráficos com prazo, avisos de término, prontuário, relatórios em PDF e controle de pagamento. Funciona sem internet.">
   <meta property="og:url" content="https://luizflaviomatias.github.io/radiestesiapro/">
   <meta property="og:image" content="https://luizflaviomatias.github.io/radiestesiapro/icone-512.png">
   <meta property="og:locale" content="pt_BR">
@@ -47,13 +47,13 @@
     .botao--principal:hover { filter: brightness(1.08); }
     .botao--secundario { background: var(--suave); color: var(--marca-forte); border: 1px solid var(--borda); }
     .botao svg { width: 20px; height: 20px; }
-    .hero { padding: 64px 0 48px; text-align: center; }
+    .hero { padding: 64px 16px 48px; text-align: center; }
     .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin: 0 auto 16px; max-width: 760px; }
     .hero h1 span { color: var(--destaque); }
     .hero p { color: var(--texto-suave); max-width: 640px; margin: 0 auto 28px; font-size: 1.1rem; }
     .acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
     .detalhe { margin-top: 12px; font-size: .9rem; color: var(--texto-suave); }
-    section { padding: 56px 0; }
+    section { padding: 56px 0; scroll-margin-top: 24px; }
     section h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); text-align: center; margin: 0 0 10px; }
     .subtitulo { text-align: center; color: var(--texto-suave); max-width: 640px; margin: 0 auto 36px; }
     .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
@@ -62,6 +62,15 @@
     .cartao p { margin: 0; color: var(--texto-suave); font-size: .97rem; }
     .icone { width: 44px; height: 44px; border-radius: 12px; background: var(--suave); color: var(--destaque); display: grid; place-items: center; }
     .icone svg { width: 24px; height: 24px; }
+    .telas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .telas figure { margin: 0; text-align: center; }
+    .telas img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--borda); box-shadow: var(--sombra); }
+    .telas figcaption { margin-top: 12px; color: var(--texto-suave); font-size: .95rem; }
+    .telas figcaption b { display: block; color: var(--texto); }
+    @media (max-width: 860px) {
+      .telas { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding-bottom: 12px; }
+      .telas figure { flex: 0 0 min(72vw, 280px); scroll-snap-align: center; }
+    }
     .faixa { background: var(--suave); border-block: 1px solid var(--borda); }
     .passos { counter-reset: passo; display: grid; gap: 14px; max-width: 680px; margin: 0 auto; padding: 0; list-style: none; }
     .passos li { counter-increment: passo; display: flex; gap: 14px; align-items: flex-start; }
@@ -103,6 +112,7 @@
         <a class="botao botao--secundario" href="#preco">R$ 14,99 por mês</a>
       </div>
       <p class="detalhe" data-detalhe-android>Android 6 ou mais novo · celular ou tablet.</p>
+      <p class="detalhe"><b>Quer ver antes de pagar?</b> Instale e toque em <b>Conhecer o app antes de assinar</b>: ele abre com consulentes de exemplo.</p>
     </div>
 
     <section id="recursos">
@@ -127,13 +137,13 @@
           </div>
           <div class="cartao">
             <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div>
-            <h3>Devolutiva em PDF</h3>
-            <p>Relatórios com o seu logo, prontos para enviar ao consulente pelo WhatsApp.</p>
+            <h3>Relatório em PDF</h3>
+            <p>Com o seu logo, pronto para enviar ao consulente pelo WhatsApp. Antes de encerrar o tratamento, o app lembra você de escrever.</p>
           </div>
           <div class="cartao">
             <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h12"/></svg></div>
-            <h3>Agenda, protocolos e faturamento</h3>
-            <p>Agenda de sessões, catálogo dos seus gráficos e protocolos, e controle do que cada consulente pagou.</p>
+            <h3>Agenda, protocolos e pagamentos</h3>
+            <p>Agenda de sessões, catálogo dos seus gráficos e protocolos, e controle de quem já pagou e do que falta receber.</p>
           </div>
           <div class="cartao">
             <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
@@ -144,12 +154,39 @@
       </div>
     </section>
 
+    <section id="telas" aria-labelledby="titulo-telas">
+      <div class="largura">
+        <h2 id="titulo-telas">Novidades da versão 2.4.0</h2>
+        <p class="subtitulo">Menos toques para lançar, achar e receber.</p>
+        <div class="telas" tabindex="0" role="group" aria-labelledby="titulo-telas">
+          <figure>
+            <img src="telas/hoje.webp" width="780" height="1560" loading="lazy" alt="Tela inicial com o gráfico aguardando encerramento e o bloco Hoje">
+            <figcaption><b>O seu dia ao abrir</b> O que espera encerramento, o que vence hoje e os próximos 7 dias.</figcaption>
+          </figure>
+          <figure>
+            <img src="telas/ficha.webp" width="780" height="1560" loading="lazy" alt="Ficha do consulente com as abas Tratamentos, Prontuário e Agenda">
+            <figcaption><b>Uma ficha por pessoa</b> Tratamentos, prontuário e agenda no mesmo lugar, com o botão Repetir.</figcaption>
+          </figure>
+          <figure>
+            <img src="telas/periodo.webp" width="780" height="1560" loading="lazy" alt="Novo tratamento com início comum e duração de 14 dias marcada">
+            <figcaption><b>Datas de uma vez</b> Um início e 7, 14 ou 21 dias para todos os gráficos.</figcaption>
+          </figure>
+          <figure>
+            <img src="telas/receber.webp" width="780" height="1560" loading="lazy" alt="Faturamento com o valor recebido e a lista do que falta receber">
+            <figcaption><b>Quem falta pagar</b> Marque como pago e veja o total a receber.</figcaption>
+          </figure>
+        </div>
+        <p class="detalhe" style="text-align:center">Telas do app com consulentes e valores de exemplo.</p>
+      </div>
+    </section>
+
     <section id="como" class="faixa">
       <div class="largura">
         <h2>Como começar</h2>
         <p class="subtitulo">Em poucos minutos, sem cadastro e sem senha.</p>
         <ol class="passos">
           <li><span><b>Baixe e instale</b> o app no Android (toque no arquivo e permita a instalação).</span></li>
+          <li><span><b>Conheça sem compromisso</b>: toque em <b>Conhecer o app antes de assinar</b> e explore com dados de exemplo. Nada do que você fizer ali fica salvo.</span></li>
           <li><span><b>Assine dentro do app</b>, no botão <b>Assinar</b>. A assinatura fica ligada ao código do seu aparelho.</span></li>
           <li><span><b>Pague no cartão ou no Pix</b> e volte ao app. Toque em <b>Já assinei</b> e pronto.</span></li>
           <li><span><b>Versões novas chegam sozinhas</b>: ao abrir, o app confere se há atualização e baixa para você.</span></li>
@@ -197,7 +234,7 @@
               <h4>Tema e backup</h4>
               <p>No menu também ficam o tema claro ou escuro, as Configurações e o Backup. Os dados ficam guardados no aparelho: faça backup com frequência.</p>
             </details>
-            <p class="tutorial__nota" id="nota-tutorial">Vídeo narrado, com legendas. Consulente e valores de exemplo.</p>
+            <p class="tutorial__nota" id="nota-tutorial">Vídeo narrado, com legendas. Consulente e valores de exemplo. Gravado antes da versão 2.4.0: hoje os tratamentos e o prontuário ficam na ficha da pessoa, em <b>Consulentes</b>, e a devolutiva se chama <b>relatório</b>.</p>
           </div>
         </div>
       </div>
@@ -212,7 +249,7 @@
           <p>no cartão de crédito ou no Pix (Pix Automático)</p>
           <ul>
             <li>Consulentes e gráficos sem limite</li>
-            <li>Avisos de término, agenda e faturamento</li>
+            <li>Avisos de término, agenda, faturamento e valores a receber</li>
             <li>Relatórios em PDF com o seu logo</li>
             <li>Atualizações automáticas</li>
             <li>Português, inglês e espanhol</li>
@@ -227,6 +264,10 @@
       <div class="largura">
         <h2>Perguntas frequentes</h2>
         <p class="subtitulo">Ficou outra dúvida? Escreva para <a href="mailto:digitalworktechnologyconsult@gmail.com">digitalworktechnologyconsult@gmail.com</a>.</p>
+        <details>
+          <summary>Posso conhecer o app antes de assinar?</summary>
+          <p>Pode. Na tela de assinatura, toque em <b>Conhecer o app antes de assinar</b>. O app abre com consulentes de exemplo e você usa as telas de verdade. Nada fica salvo: para cadastrar os seus consulentes, é preciso assinar.</p>
+        </details>
         <details>
           <summary>Precisa de internet?</summary>
           <p>Só para assinar, renovar a assinatura e receber atualizações. No dia a dia o app funciona sem internet.</p>
@@ -246,6 +287,10 @@
         <details>
           <summary>Como cancelo?</summary>
           <p>No app, em <b>Configurações → Assinatura → Gerenciar ou cancelar assinatura</b>, ou no <a href="https://billing.stripe.com/p/login/cNi6oIdXcgpa5F062g8og00">portal da assinatura</a>. O app continua liberado até o fim do mês pago.</p>
+        </details>
+        <details>
+          <summary>Atualizei para a 2.4.0. Onde foram parar "Visualizar Tratamentos" e "Prontuário"?</summary>
+          <p>Estão juntos na ficha da pessoa: toque em <b>Consulentes</b> e escolha o nome. Os seus dados continuam os mesmos. As vendas feitas antes da 2.4.0 não aparecem como dívida; marque as que já foram pagas, se quiser.</p>
         </details>
         <details>
           <summary>Já tenho a versão 1.x com chave de ativação.</summary>
