@@ -7,3 +7,6 @@ Página pública do app RadiestesiaPro: <https://luizflaviomatias.github.io/radi
 - O código do app é privado. Nada de chaves ou segredos neste repositório.
 - A seção **Tutorial** usa o vídeo em `tutoriais/` (MP4, WebM, poster, legendas e capítulos em WebVTT), com `tutorial.css` e `tutorial.js`.
 - As imagens em `telas/` são do app na demonstração (dados de exemplo), 390×780 em 2x.
+- Para regravar o tutorial: sirva o `www/` do app na porta 8098 e, em `kimepro-site/tutoriais/gravacao/`, rode
+  `node gravar.mjs <este repositório>/tutoriais/gravacao/roteiro-radiestesiapro.mjs <pasta-de-saida>`. O vídeo usa a
+  demonstração do app (dados de exemplo). Depois rode `montar-secao.mjs` e atualize capítulos e transcrição no `index.html`.
