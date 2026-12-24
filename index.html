@@ -10,7 +10,11 @@
   <meta property="og:title" content="RadiestesiaPro · Gestão para terapeutas radiestesistas">
   <meta property="og:description" content="Consulentes, gráficos com prazo, avisos de término, prontuário, relatórios em PDF e controle de pagamento. Funciona sem internet.">
   <meta property="og:url" content="https://luizflaviomatias.github.io/radiestesiapro/">
-  <meta property="og:image" content="https://luizflaviomatias.github.io/radiestesiapro/icone-512.png">
+  <meta property="og:image" content="https://luizflaviomatias.github.io/radiestesiapro/compartilhar.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="RadiestesiaPro: consulentes, gráficos com prazo e prontuário num só lugar">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="pt_BR">
   <meta name="theme-color" content="#7b4862">
   <link rel="icon" type="image/png" href="icone-192.png">
@@ -62,13 +66,12 @@
     .cartao p { margin: 0; color: var(--texto-suave); font-size: .97rem; }
     .icone { width: 44px; height: 44px; border-radius: 12px; background: var(--suave); color: var(--destaque); display: grid; place-items: center; }
     .icone svg { width: 24px; height: 24px; }
-    .telas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-    .telas figure { margin: 0; text-align: center; }
+    .telas { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 22px; }
+    .telas figure { flex: 0 0 calc((100% - 66px) / 4); margin: 0; text-align: center; }
     .telas img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--borda); box-shadow: var(--sombra); }
     .telas figcaption { margin-top: 12px; color: var(--texto-suave); font-size: .95rem; }
-    .telas figcaption b { display: block; color: var(--texto); }
     @media (max-width: 860px) {
-      .telas { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding-bottom: 12px; }
+      .telas { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding-bottom: 12px; }
       .telas figure { flex: 0 0 min(72vw, 280px); scroll-snap-align: center; }
     }
     .faixa { background: var(--suave); border-block: 1px solid var(--borda); }
@@ -156,24 +159,36 @@
 
     <section id="telas" aria-labelledby="titulo-telas">
       <div class="largura">
-        <h2 id="titulo-telas">Novidades da versão 2.4.0</h2>
+        <h2 id="titulo-telas">O app por dentro</h2>
         <p class="subtitulo">Menos toques para lançar, achar e receber.</p>
         <div class="telas" tabindex="0" role="group" aria-labelledby="titulo-telas">
           <figure>
-            <img src="telas/hoje.webp" width="780" height="1560" loading="lazy" alt="Tela inicial com o gráfico aguardando encerramento e o bloco Hoje">
-            <figcaption><b>O seu dia ao abrir</b> O que espera encerramento, o que vence hoje e os próximos 7 dias.</figcaption>
+            <img src="telas/hoje.webp" width="720" height="1280" loading="lazy" alt="O seu dia ao abrir o app: tela inicial com o gráfico aguardando encerramento e o bloco Hoje">
+            <figcaption>O que espera encerramento, o que vence hoje e os próximos 7 dias.</figcaption>
           </figure>
           <figure>
-            <img src="telas/ficha.webp" width="780" height="1560" loading="lazy" alt="Ficha do consulente com as abas Tratamentos, Prontuário e Agenda">
-            <figcaption><b>Uma ficha por pessoa</b> Tratamentos, prontuário e agenda no mesmo lugar, com o botão Repetir.</figcaption>
+            <img src="telas/ficha.webp" width="720" height="1280" loading="lazy" alt="Uma ficha por consulente, com as abas Tratamentos, Prontuário e Agenda">
+            <figcaption>Tudo da pessoa no mesmo lugar, com o botão Repetir.</figcaption>
           </figure>
           <figure>
-            <img src="telas/periodo.webp" width="780" height="1560" loading="lazy" alt="Novo tratamento com início comum e duração de 14 dias marcada">
-            <figcaption><b>Datas de uma vez</b> Um início e 7, 14 ou 21 dias para todos os gráficos.</figcaption>
+            <img src="telas/periodo.webp" width="720" height="1280" loading="lazy" alt="Datas de todos os gráficos de uma vez: início comum e duração de 14 dias">
+            <figcaption>Um início e 7, 14 ou 21 dias para todos.</figcaption>
           </figure>
           <figure>
-            <img src="telas/receber.webp" width="780" height="1560" loading="lazy" alt="Faturamento com o valor recebido e a lista do que falta receber">
-            <figcaption><b>Quem falta pagar</b> Marque como pago e veja o total a receber.</figcaption>
+            <img src="telas/prontuario.webp" width="720" height="1280" loading="lazy" alt="Prontuário sempre à mão, na ficha do consulente">
+            <figcaption>Registros por data, prontos para imprimir.</figcaption>
+          </figure>
+          <figure>
+            <img src="telas/agenda.webp" width="720" height="1280" loading="lazy" alt="Agenda dos atendimentos com o próximo agendamento">
+            <figcaption>Os próximos atendimentos, de todos ou de um consulente.</figcaption>
+          </figure>
+          <figure>
+            <img src="telas/receber.webp" width="720" height="1280" loading="lazy" alt="Saiba quem falta pagar: valor recebido e lista do que falta receber">
+            <figcaption>Marque como pago e veja o total a receber.</figcaption>
+          </figure>
+          <figure>
+            <img src="telas/escuro.webp" width="720" height="1280" loading="lazy" alt="Tema claro ou escuro: tela inicial no tema escuro">
+            <figcaption>Escolha o tema ou siga o do celular.</figcaption>
           </figure>
         </div>
         <p class="detalhe" style="text-align:center">Telas do app com consulentes e valores de exemplo.</p>
