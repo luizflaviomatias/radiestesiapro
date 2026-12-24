@@ -34,6 +34,9 @@
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    .pular { position: absolute; left: -9999px; }
+    .pular:focus { left: 16px; top: 12px; z-index: 20; background: var(--cartao); color: var(--texto); padding: 10px 14px; border-radius: 10px; }
     body { margin: 0; background: var(--fundo); color: var(--texto); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     a { color: var(--marca); }
     .largura { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
@@ -50,14 +53,19 @@
     .botao--principal { background: linear-gradient(90deg, #965c79, #c0306f); color: #fff; box-shadow: var(--sombra); }
     .botao--principal:hover { filter: brightness(1.08); }
     .botao--secundario { background: var(--suave); color: var(--marca-forte); border: 1px solid var(--borda); }
+    .botao--menor { min-height: 44px; padding: 0 16px; }
     .botao svg { width: 20px; height: 20px; }
-    .hero { padding: 64px 16px 48px; text-align: center; }
-    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin: 0 auto 16px; max-width: 760px; }
+    .hero { padding: 48px 16px; display: grid; grid-template-columns: 1.3fr .7fr; gap: 40px; align-items: center; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin: 0 0 16px; }
     .hero h1 span { color: var(--destaque); }
-    .hero p { color: var(--texto-suave); max-width: 640px; margin: 0 auto 28px; font-size: 1.1rem; }
-    .acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .hero p { color: var(--texto-suave); max-width: 640px; margin: 0 0 24px; font-size: 1.1rem; }
+    .hero .condicoes { margin: 18px 0 0; font-size: 1rem; }
+    .hero .detalhe { margin: 10px 0 0; font-size: .9rem; }
+    .hero__tela { display: block; width: 100%; max-width: 300px; height: auto; justify-self: center; border-radius: 22px; border: 1px solid var(--borda); box-shadow: var(--sombra); }
+    @media (max-width: 720px) { .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; } }
+    .acoes { display: flex; flex-wrap: wrap; gap: 12px; }
     .detalhe { margin-top: 12px; font-size: .9rem; color: var(--texto-suave); }
-    section { padding: 56px 0; scroll-margin-top: 24px; }
+    section { padding: 56px 0; scroll-margin-top: 40px; }
     section h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); text-align: center; margin: 0 0 10px; }
     .subtitulo { text-align: center; color: var(--texto-suave); max-width: 640px; margin: 0 auto 36px; }
     .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
@@ -67,7 +75,7 @@
     .icone { width: 44px; height: 44px; border-radius: 12px; background: var(--suave); color: var(--destaque); display: grid; place-items: center; }
     .icone svg { width: 24px; height: 24px; }
     .telas { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 22px; }
-    .telas figure { flex: 0 0 calc((100% - 66px) / 4); margin: 0; text-align: center; }
+    .telas figure { flex: 0 0 calc((100% - 44px) / 3); max-width: 270px; margin: 0; text-align: center; }
     .telas img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--borda); box-shadow: var(--sombra); }
     .telas figcaption { margin-top: 12px; color: var(--texto-suave); font-size: .95rem; }
     @media (max-width: 860px) {
@@ -82,10 +90,19 @@
     .preco .valor { font-size: 3rem; font-weight: 800; margin: 6px 0 0; }
     .preco .valor small { font-size: 1rem; color: var(--texto-suave); font-weight: 600; }
     .preco ul { text-align: left; padding-left: 20px; color: var(--texto-suave); }
+    .garantia { margin: 0 0 16px; font-weight: 700; }
+    .faq h3 { max-width: 760px; margin: 32px auto 12px; }
     .faq details { background: var(--cartao); border: 1px solid var(--borda); border-radius: 14px; padding: 4px 18px; margin: 0 auto 12px; max-width: 760px; }
     .faq summary { cursor: pointer; font-weight: 700; min-height: 48px; display: flex; align-items: center; }
     .faq details p { color: var(--texto-suave); margin-top: 0; }
     .aviso { max-width: 760px; margin: 0 auto; font-size: .95rem; color: var(--texto-suave); text-align: center; }
+    .passos-do-download { width: min(480px, calc(100% - 32px)); margin: auto auto 16px; padding: 24px; border: 0; border-radius: 20px; background: var(--cartao); color: var(--texto); box-shadow: 0 20px 60px rgb(0 0 0 / .4); }
+    .passos-do-download::backdrop { background: rgb(0 0 0 / .5); }
+    .passos-do-download h2 { margin: 0 0 12px; font-size: 1.4rem; line-height: 1.25; }
+    .passos-do-download ol { margin: 0 0 20px; padding-left: 24px; }
+    .passos-do-download li + li { margin-top: 8px; }
+    .passos-do-download button { font: inherit; font-weight: 700; border: 0; cursor: pointer; }
+    @media (min-width: 720px) { .passos-do-download { margin-bottom: auto; } }
     footer { border-top: 1px solid var(--borda); padding: 28px 0 40px; text-align: center; font-size: .92rem; color: var(--texto-suave); }
     footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-bottom: 10px; }
   </style>
@@ -93,29 +110,33 @@
   <script type="module" src="tutoriais/tutorial.js"></script>
 </head>
 <body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header>
     <div class="largura">
       <a class="marca" href="#"><img src="icone-192.png" alt="" width="36" height="36"><span>Radiestesia<b>Pro</b></span></a>
       <nav aria-label="Seções">
         <a href="#recursos">Recursos</a><a href="#como">Como começar</a><a href="#tutorial">Tutorial</a><a href="#preco">Preço</a><a href="#perguntas">Perguntas</a>
       </nav>
-      <a class="botao botao--principal" href="#baixar" style="min-height:40px;padding:0 16px">Baixar</a>
+      <a class="botao botao--principal botao--menor" data-baixar-android href="https://github.com/luizflaviomatias/apps/releases">Baixar</a>
     </div>
   </header>
 
-  <main>
-    <div class="hero largura" id="baixar">
-      <h1>Seus consulentes e gráficos <span>no prazo certo</span>, num só lugar.</h1>
-      <p>App para terapeutas radiestesistas: cadastro de consulentes, gráficos com início e término, aviso quando um tratamento acaba, prontuário e relatórios em PDF com a sua marca. Funciona sem internet.</p>
-      <div class="acoes">
-        <a class="botao botao--principal" data-baixar-android href="https://github.com/luizflaviomatias/apps/releases">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-          Baixar para Android
-        </a>
-        <a class="botao botao--secundario" href="#preco">R$ 14,99 por mês</a>
+  <main id="conteudo">
+    <div class="hero largura">
+      <div>
+        <h1>Seus consulentes e gráficos <span>no prazo certo</span>, num só lugar.</h1>
+        <p>Para terapeutas radiestesistas: ficha do consulente, aviso quando o tratamento termina e relatório em PDF com a sua marca. Funciona sem internet.</p>
+        <div class="acoes">
+          <a class="botao botao--principal" data-baixar-android href="https://github.com/luizflaviomatias/apps/releases">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+            Baixar e conhecer grátis
+          </a>
+          <a class="botao botao--secundario" href="#tutorial">Ver o app em vídeo</a>
+        </div>
+        <p class="condicoes">Explore com consulentes de exemplo antes de pagar; nessa demonstração nada fica salvo. Para cadastrar os seus, <b>R$ 14,99 por mês</b>, com 7 dias para pedir o dinheiro de volta.</p>
+        <p class="detalhe"><span data-detalhe-android>Para Android</span> · Android 6 ou mais novo, celular ou tablet.</p>
       </div>
-      <p class="detalhe" data-detalhe-android>Android 6 ou mais novo · celular ou tablet.</p>
-      <p class="detalhe"><b>Quer ver antes de pagar?</b> Instale e toque em <b>Conhecer o app antes de assinar</b>: ele abre com consulentes de exemplo.</p>
+      <img class="hero__tela" src="telas/hoje.webp" width="720" height="1280" alt="Tela inicial do app: gráfico aguardando encerramento, o que vence hoje e nos próximos 7 dias">
     </div>
 
     <section id="recursos">
@@ -163,10 +184,6 @@
         <p class="subtitulo">Menos toques para lançar, achar e receber.</p>
         <div class="telas" tabindex="0" role="group" aria-labelledby="titulo-telas">
           <figure>
-            <img src="telas/hoje.webp" width="720" height="1280" loading="lazy" alt="O seu dia ao abrir o app: tela inicial com o gráfico aguardando encerramento e o bloco Hoje">
-            <figcaption>O que espera encerramento, o que vence hoje e os próximos 7 dias.</figcaption>
-          </figure>
-          <figure>
             <img src="telas/ficha.webp" width="720" height="1280" loading="lazy" alt="Uma ficha por consulente, com as abas Tratamentos, Prontuário e Agenda">
             <figcaption>Tudo da pessoa no mesmo lugar, com o botão Repetir.</figcaption>
           </figure>
@@ -200,7 +217,7 @@
         <h2>Como começar</h2>
         <p class="subtitulo">Em poucos minutos, sem cadastro e sem senha.</p>
         <ol class="passos">
-          <li><span><b>Baixe e instale</b> o app no Android (toque no arquivo e permita a instalação).</span></li>
+          <li><span><b>Baixe e instale</b> o app no Android. O celular avisa que ele vem de fora da Play Store; é normal: abra o arquivo e permita a instalação para o navegador.</span></li>
           <li><span><b>Conheça sem compromisso</b>: toque em <b>Conhecer o app antes de assinar</b> e explore com dados de exemplo. Nada do que você fizer ali fica salvo.</span></li>
           <li><span><b>Assine dentro do app</b>, no botão <b>Assinar</b>. A assinatura fica ligada ao código do seu aparelho.</span></li>
           <li><span><b>Pague no cartão ou no Pix</b> e volte ao app. Toque em <b>Já assinei</b> e pronto.</span></li>
@@ -272,8 +289,9 @@
             <li>Atualizações automáticas</li>
             <li>Português, inglês e espanhol</li>
           </ul>
-          <a class="botao botao--principal" data-baixar-android href="https://github.com/luizflaviomatias/apps/releases">Baixar e assinar no app</a>
-          <p class="detalhe">Pagamento processado pela Stripe. Arrependeu-se em até 7 dias? Devolvemos o valor.</p>
+          <p class="garantia">Arrependeu-se em até 7 dias? Devolvemos o valor.</p>
+          <a class="botao botao--principal" data-baixar-android href="https://github.com/luizflaviomatias/apps/releases">Baixar para Android</a>
+          <p class="detalhe">Pagamento processado pela Stripe.</p>
         </div>
       </div>
     </section>
@@ -299,12 +317,13 @@
           <p>Por enquanto, só no Android (celular ou tablet).</p>
         </details>
         <details>
-          <summary>Troquei de celular. E agora?</summary>
-          <p>A partir da versão 2.3.0, com o Backup do Google ligado (Configurações → Google → Backup) e a mesma conta Google no celular novo, é só instalar o RadiestesiaPro: os dados e a assinatura voltam sozinhos. Se não voltarem, use <b>Exportar backup</b> no aparelho antigo e <b>Restaurar de arquivo</b> no novo e escreva para nós com o e-mail usado no pagamento e o código novo que aparece na tela de assinatura: mudamos a assinatura de aparelho sem custo.</p>
-        </details>
-        <details>
           <summary>Como cancelo?</summary>
           <p>No app, em <b>Configurações → Assinatura → Gerenciar ou cancelar assinatura</b>, ou no <a href="https://billing.stripe.com/p/login/cNi6oIdXcgpa5F062g8og00">portal da assinatura</a>. O app continua liberado até o fim do mês pago.</p>
+        </details>
+        <h3>Para quem já usa o app</h3>
+        <details>
+          <summary>Troquei de celular. E agora?</summary>
+          <p>A partir da versão 2.3.0, com o Backup do Google ligado (Configurações → Google → Backup) e a mesma conta Google no celular novo, é só instalar o RadiestesiaPro: os dados e a assinatura voltam sozinhos. Se não voltarem, use <b>Exportar backup</b> no aparelho antigo e <b>Restaurar de arquivo</b> no novo e escreva para nós com o e-mail usado no pagamento e o código novo que aparece na tela de assinatura: mudamos a assinatura de aparelho sem custo.</p>
         </details>
         <details>
           <summary>Atualizei para a 2.4.0. Onde foram parar "Visualizar Tratamentos" e "Prontuário"?</summary>
@@ -328,30 +347,56 @@
         <a href="https://luizflaviomatias.github.io/apps/termos/radiestesiapro/">Termos de Uso</a>
         <a href="https://luizflaviomatias.github.io/apps/privacidade/radiestesiapro/">Privacidade</a>
         <a href="https://luizflaviomatias.github.io/apps/">Outros apps</a>
-        <a href="https://luizflaviomatias.github.io/">Luiz Flavio Matias</a>
       </nav>
+      <p>Feito por <a href="https://luizflaviomatias.github.io/">Luiz Flávio Matias</a>, que trabalha com sistemas há mais de 15 anos.</p>
       <p>RadiestesiaPro · DigitalWorkTech · <a href="mailto:digitalworktechnologyconsult@gmail.com">digitalworktechnologyconsult@gmail.com</a></p>
     </div>
   </footer>
 
-  <script>
-    // Os botões de download apontam para o APK publicado pela página dos apps (versao.json, escrito pelo motor).
-    // Sem internet ou se a leitura falhar, continuam levando à lista de versões.
-    (async function apontarParaOApkPublicado() {
+  <dialog class="passos-do-download" id="passos-do-download" aria-labelledby="titulo-do-download">
+    <h2 id="titulo-do-download">Baixando. Agora faça assim:</h2>
+    <ol>
+      <li>Espere terminar e abra o arquivo baixado.</li>
+      <li>Apareceu um aviso de segurança? É normal para app de fora da Play Store. Permita a instalação para o navegador.</li>
+      <li>Toque em <b>Instalar</b> e depois em <b>Abrir</b>.</li>
+      <li>Toque em <b>Conhecer o app antes de assinar</b> e explore com dados de exemplo.</li>
+    </ol>
+    <form method="dialog"><button class="botao botao--principal">Entendi</button></form>
+  </dialog>
+
+  <script type="module">
+    // Os links de download apontam para o APK publicado pela página dos apps (versao.json, escrito pelo motor) e, ao
+    // tocar, mostram os passos da instalação. Sem internet ou se a leitura falhar, continuam levando à lista de versões.
+    const VERSAO_PUBLICADA = 'https://luizflaviomatias.github.io/apps/radiestesiapro/versao.json';
+    const BYTES_POR_MB = 1024 * 1024;
+
+    async function lerApkPublicado() {
       try {
-        const resposta = await fetch('https://luizflaviomatias.github.io/apps/radiestesiapro/versao.json', { cache: 'no-cache' });
-        if (!resposta.ok) return;
+        const resposta = await fetch(VERSAO_PUBLICADA, { cache: 'no-cache' });
+        if (!resposta.ok) return undefined;
         const { android } = await resposta.json();
-        if (!android) return;
-        const tamanhoEmMb = (android.tamanho / 1024 / 1024).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
-        for (const botao of document.querySelectorAll('[data-baixar-android]')) botao.href = android.url;
-        for (const detalhe of document.querySelectorAll('[data-detalhe-android]')) {
-          detalhe.textContent = `Versão ${android.versao} · ${tamanhoEmMb} MB · Android 6 ou mais novo.`;
-        }
+        return android;
       } catch {
-        // Mantém o link para a lista de versões.
+        return undefined;
       }
-    })();
+    }
+
+    function descrever({ versao, tamanho }) {
+      const megabytes = (tamanho / BYTES_POR_MB).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+      return `Versão ${versao} · ${megabytes} MB`;
+    }
+
+    function ligarDownload(apk) {
+      const passos = document.getElementById('passos-do-download');
+      for (const link of document.querySelectorAll('[data-baixar-android]')) {
+        link.href = apk.url;
+        link.addEventListener('click', () => passos.showModal());
+      }
+      for (const detalhe of document.querySelectorAll('[data-detalhe-android]')) detalhe.textContent = descrever(apk);
+    }
+
+    const apk = await lerApkPublicado();
+    if (apk) ligarDownload(apk);
   </script>
 </body>
 </html>
